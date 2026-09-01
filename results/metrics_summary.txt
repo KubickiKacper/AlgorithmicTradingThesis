@@ -1,0 +1,44 @@
+File name: metrics_summary.xlsx
+
+Description:
+This file contains aggregated performance metrics for all evaluated trading strategies across selected NASDAQ-100 assets. The data was generated as part of the backtesting framework described in the thesis and is organized into multiple sheets representing different levels of aggregation and analysis.
+
+File structure (Sheets):
+
+1. Sheet: "per_ticker"
+   * Contains detailed performance metrics calculated separately for each asset (ticker) and each strategy.
+   * Each row corresponds to a specific strategy applied to a specific asset.
+   * Includes metrics such as cumulative return, annual return, volatility, Sharpe ratio, Sortino ratio, maximum drawdown, Calmar ratio and win rate.
+
+2. Sheet: "average"
+   * Contains aggregated metrics averaged across all assets for each strategy.
+   * Each row represents a single strategy.
+   * Used for high-level comparison between strategies.
+
+3. Sheet: "metrics_ratio"
+   * Contains frequency-based metrics indicating how often each strategy achieved the best result for a given metric.
+   * Values are expressed as percentages.
+   * For example, a value of 80% for cumulative return means that the strategy achieved the highest cumulative return for 80% of the analyzed assets.
+
+Columns description:
+
+* cumulative_return: Total return over the backtesting period.
+* annual_return: Annualized return.
+* volatility: Annualized standard deviation of returns.
+* sharpe_ratio: Risk-adjusted return.
+* sortino_ratio: Risk-adjusted return considering only downside volatility.
+* max_drawdown: Maximum observed loss from peak to trough.
+* calmar_ratio: Ratio of annual return to maximum drawdown.
+* win_rate: Ratio of positive returns to total returns.
+
+Ratio columns:
+Columns ending with "_ratio" in "metrics_ratio" sheet represent the percentage share of assets for which a given strategy achieved the best result among all strategies for a specific metric.
+
+Data generation:
+The data was generated using a custom Python-based backtesting framework. Each strategy was evaluated independently for each asset using historical daily price data. The results were then aggregated to produce summary statistics and frequency-based comparisons.
+
+
+Notes:
+* Market data of all the assets used for the backtesting is located in market_data directory
+* Some assets were not available for the entire backtesting period, as the current composition of the NASDAQ-100 index was used. This may introduce minor inconsistencies in aggregated results.
+* The results should be interpreted as relative comparisons between strategies rather than absolute performance indicators.
